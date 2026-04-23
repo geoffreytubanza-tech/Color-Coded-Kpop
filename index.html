@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kpop-Audio-Detection</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background: linear-gradient(135deg,#ffb6d9,#ffd6f3);
+  color:#111;
+}.center{ display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column; text-align:center; }
+
+.title{ font-size:48px; font-weight:bold; letter-spacing:2px; }
+
+.subtitle{ font-size:16px; margin-top:10px; }
+
+button{ margin:10px; padding:12px 20px; border:none; border-radius:12px; cursor:pointer; font-size:16px; }
+
+.black{ background:#000; color:#ffb6d9; }
+
+.white{ background:#fff; color:#000; }
+
+.page{ display:none; padding:20px; }
+
+.card{ background:#000; color:#fff; padding:15px; border-radius:15px; margin:10px 0; }
+
+.slot{ background:#111; border:2px dashed #ffb6d9; height:120px; display:flex; justify-content:center; align-items:center; font-size:30px; border-radius:15px; }
+
+input, select{ padding:10px; margin-top:5px; width:100%; border-radius:10px; border:none; }
+
+</style>
+</head>
+<body><!-- LANDING --><div id="landing" class="center">
+  <div class="title">Kpop-Audio-Detection</div>
+  <div class="subtitle">for personal use CCL</div><button class="black" onclick="go('signup')">Start</button> <button class="white" onclick="go('about')">What is about?</button>
+
+</div><!-- SIGNUP --><div id="signup" class="page">
+  <h2>Sign Up</h2>
+  <input id="username" placeholder="Enter username" />
+  <button onclick="login()">Continue</button>
+</div><!-- ABOUT --><div id="about" class="page">
+  <h2>About</h2>
+  <p>This is a K-pop audio detection trainer game that estimates which idol sings each line and improves through user training.</p>
+  <button onclick="go('landing')">Back</button>
+</div><!-- HOME --><div id="home" class="page">
+  <h2>Home</h2>
+  <button onclick="go('create')">Create Group</button>
+  <button onclick="go('saved')">Saved Groups</button>
+  <button onclick="go('analyze')">Analyze Song</button>
+</div><!-- CREATE GROUP --><div id="create" class="page">
+  <h2>Create Group</h2>
+  <p>How many members? (2–20)</p>
+  <input id="count" type="number" min="2" max="20" value="2" />
+  <button onclick="buildGroup()">Continue</button>
+</div><!-- GROUP --><div id="group" class="page">
+  <h2>Your Group</h2>
+  <div id="members"></div>
+  <button onclick="saveGroup()">Save Group</button>
+  <button onclick="go('analyze')">Analyze Song</button>
+</div><!-- ANALYZE --><div id="analyze" class="page">
+  <h2>Analyze Song</h2>
+  <input type="file" />
+  <select>
+    <option>Korean</option>
+    <option>Japanese</option>
+    <option>Thai</option>
+    <option>Chinese</option>
+    <option>English</option>
+  </select>
+  <button onclick="showResult()">Analyze</button>
+</div><!-- RESULT --><div id="result" class="page">
+  <h2>Results</h2>
+  <div class="card">Idol 1 — 80% confidence<br/>Line output here...</div>
+  <div class="card">Idol 2 — 75% confidence<br/>Line output here...</div>
+  <button onclick="go('home')">Back Home</button>
+</div><script>
+let user=null;
+
+function go(page){
+  document.querySelectorAll('.page,.center').forEach(e=>e.style.display='none');
+  document.getElementById(page).style.display='block';
+}
+
+go('landing');
+
+function login(){
+  const u=document.getElementById('username').value;
+  if(!u)return;
+  user=u;
+  go('home');
+}
+
+function buildGroup(){
+  const count=parseInt(document.getElementById('count').value);
+  const container=document.getElementById('members');
+  container.innerHTML='';
+
+  for(let i=0;i<count;i++){
+    container.innerHTML+=`
+      <div class="card">
+        <div class="slot">+</div>
+        <input placeholder="Enter name" />
+        <input placeholder="Vocal sample 1" />
+        <input placeholder="Vocal sample 2" />
+      </div>
+    `;
+  }
+
+  go('group');
+}
+
+function saveGroup(){
+  alert('Group saved (demo version)');
+}
+
+function showResult(){
+  go('result');
+}
+</script></body>
+</html>
